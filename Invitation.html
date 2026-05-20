@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Magical Winter Fairytale Invitation</title>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@400;700;900&family=Clicker+Script&family=Montserrat:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --bg-deep: #020812;
+            --ice-white: #ffffff;
+            --ice-cyan: #7ce8ff;
+            --gold-light: #fcf6ba;
+            --gold-mid: #d4af37;
+            --gold-dark: #aa771c;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; -webkit-font-smoothing: antialiased; }
+
+        html, body {
+            width: 100%; height: 100%;
+            background-color: var(--bg-deep);
+            font-family: 'Montserrat', sans-serif;
+            color: var(--ice-white);
+            overflow: hidden; overscroll-behavior: none;
+        }
+
+        /* --- THE GRAND OPENING: DOUBLE DOORS --- */
+        #gate-layer {
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            z-index: 1000; display: flex; overflow: hidden; background: #000;
+        }
+
+        .door {
+            width: 50%; height: 100%;
+            background: linear-gradient(145deg, #0a1f38 0%, #020812 100%);
+            border: 1px solid rgba(124, 232, 255, 0.2);
+            position: relative; transition: transform 2.5s cubic-bezier(0.7, 0, 0.3, 1);
+            display: flex; align-items: center; justify-content: center;
+        }
+        
+        .door-left { border-right: 3px solid var(--gold-mid); box-shadow: inset -30px 0 60px rgba(0,0,0,0.8); }
+        .door-right { border-left: 3px solid var(--gold-mid); box-shadow: inset 30px 0 60px rgba(0,0,0,0.8); }
+
+        /* Ornate Crest on Doors */
+        .crest {
+            width: 120px; height: 120px;
+            position: absolute; top: 50%; transform: translateY(-50%);
+            fill: url(#gold-grad); opacity: 0.9;
+        }
+        .door-left .crest { right: -60px; }
+        .door-right .crest { left: -60px; }
+
+        #gate-btn-container {
+            position: absolute; top: 70%; left: 50%; transform: translate(-50%, -50%);
+            z-index: 1001; text-align: center; width: 100%;
+        }
+
+        .open-btn {
+            background: linear-gradient(135deg, var(--ice-cyan), #1e88e5);
+            border: 2px solid rgba(255,255,255,0.5); padding: 18px 45px; border-radius: 40px;
+            font-family: 'Cinzel Decorative', serif; font-size: 16px; font-weight: 700;
+            color: white; cursor: pointer; letter-spacing: 3px;
+            box-shadow: 0 0 40px rgba(124, 232, 255, 0.6); transition: all 0.4s ease;
+        }
+
+        /* Animation Classes */
+        .door-open-left { transform: translateX(-100%); }
+        .door-open-right { transform: translateX(100%); }
+        .hidden { opacity: 0; pointer-events: none; transition: opacity 1.5s ease; }
+
+        /* --- BACKGROUND SCENERY --- */
+        .bg-view {
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            background-size: cover; background-position: center;
+            opacity: 0; transition: opacity 1.8s ease-in-out; z-index: 0;
+            filter: brightness(0.55) contrast(1.1);
+        }
+        /* Icy character background for Slide 1 */
+        #bg-slide-1 { background-image: url('http://googleusercontent.com/image_collection/image_retrieval/15105374270983498921'); }
+        #bg-slide-2 { background-image: url('http://googleusercontent.com/image_collection/image_retrieval/775502225018204962'); }
+        #bg-slide-3 { background-image: url('http://googleusercontent.com/image_collection/image_retrieval/11164170176168380176'); }
+        .bg-active { opacity: 0.65; }
+
+        .vignette {
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            background: radial-gradient(circle, transparent 40%, rgba(2,8,18,0.8) 100%);
+            z-index: 1; pointer-events: none;
+        }
+
+        #snow-particles { position: fixed; top: 0; left: 0; width: 100%; height: 100%; pointer-events: none; z-index: 2; }
+
+        /* --- ADVANCED FROZEN BORDER --- */
+        .frozen-border {
+            position: fixed; top: 12px; left: 12px; right: 12px; bottom: 12px;
+            border: 1px solid rgba(124, 232, 255, 0.3); border-radius: 8px;
+            pointer-events: none; z-index: 15;
+            box-shadow: inset 0 0 60px rgba(124, 232, 255, 0.1);
+        }
+        .frozen-border::before, .frozen-border::after {
+            content: ''; position: absolute; width: 100px; height: 100px;
+            background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="%237ce8ff" opacity="0.8"><path d="M12 2l1.5 4.5L18 8l-4.5 1.5L12 14l-1.5-4.5L6 8l4.5-1.5L12 2zm0 14l1 3h3l-2.5 2L14 24l-2-2-2 2 .5-3L8 19h3l1-3z"/></svg>');
+            background-size: contain; background-repeat: no-repeat;
+            filter: drop-shadow(0 0 10px var(--ice-cyan));
+        }
+        .frozen-border::before { top: -15px; left: -15px; transform: rotate(-15deg); }
+        .frozen-border::after { bottom: -15px; right: -15px; transform: rotate(165deg); }
+
+        /* --- THE STAGE --- */
+        .main-scroller { position: relative; width: 100vw; height: 100dvh; z-index: 5; }
+
+        .scene {
+            position: absolute; top: 0; left: 0; width: 100%; height: 100%;
+            display: flex; flex-direction: column; justify-content: center; align-items: center;
+            padding: 20px; opacity: 0; visibility: hidden;
+            transition: opacity 1.8s ease-in-out, visibility 1.8s ease-in-out;
+        }
+        .scene-active { opacity: 1; visibility: visible; }
+
+        .glass-panel {
+            text-align: center; width: 100%; max-width: 440px; padding: 50px 25px;
+            background: rgba(4, 18, 38, 0.5); backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px);
+            border-radius: 28px; border: 1px solid rgba(124, 232, 255, 0.2);
+            box-shadow: 0 30px 60px rgba(0,0,0,0.7);
+        }
+
+        /* Animated Entrance for Text */
+        .anim-push { opacity: 0; transform: scale(0.92) translateY(20px); transition: all 1.3s cubic-bezier(0.2, 0.8, 0.2, 1); }
+        .scene-active .anim-push { opacity: 1; transform: scale(1) translateY(0); }
+        .d1 { transition-delay: 0.2s; } .d2 { transition-delay: 0.5s; } .d3 { transition-delay: 0.8s; } .d4 { transition-delay: 1.1s; } .d5 { transition-delay: 1.4s; }
+
+        /* --- TYPOGRAPHY & GOLDEN NAMES --- */
+        .t-sub { font-size: 11px; letter-spacing: 5px; color: var(--ice-cyan); text-transform: uppercase; font-weight: 700; }
+        .t-script { font-family: 'Clicker Script', cursive; font-size: 85px; color: var(--ice-white); line-height: 0.7; margin: 10px 0; text-shadow: 0 0 25px rgba(124, 232, 255, 0.7); }
+        
+        /* SHIMMERING GOLD FOIL NAME */
+        .t-gold-name {
+            font-family: 'Cinzel Decorative', serif; font-size: clamp(32px, 8vw, 38px); font-weight: 900; 
+            letter-spacing: 5px; line-height: 1.1; margin-top: 15px;
+            background: linear-gradient(to right, #bf953f, #fcf6ba, #b38728, #fbf5b7, #aa771c, #bf953f);
+            background-size: 200% auto; -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
+            filter: drop-shadow(0px 4px 10px rgba(0,0,0,0.9));
+            animation: shimmer 4s infinite linear;
+        }
+
+        @keyframes shimmer { to { background-position: 200% center; } }
+
+        .t-gold-sub {
+            font-family: 'Cinzel Decorative', serif; font-size: 16px; font-weight: 700; letter-spacing: 4px;
+            color: #d4af37; text-shadow: 0 2px 5px rgba(0,0,0,0.8); margin-top: 6px;
+        }
+
+        .icy-divider { width: 80px; height: 1px; background: linear-gradient(90deg, transparent, var(--ice-cyan), transparent); margin: 25px auto; box-shadow: 0 0 10px var(--ice-cyan); }
+        .icon-svg-main { width: 60px; height: 60px; fill: url(#gold-grad); margin-bottom: 20px; filter: drop-shadow(0 0 15px rgba(212,175,55,0.6)); }
+    </style>
+</head>
+<body>
+
+    <svg style="width:0;height:0;position:absolute;" aria-hidden="true">
+      <linearGradient id="gold-grad" x1="0%" y1="0%" x2="100%" y2="100%">
+        <stop offset="0%" stop-color="#bf953f" /><stop offset="50%" stop-color="#fcf6ba" /><stop offset="100%" stop-color="#aa771c" />
+      </linearGradient>
+    </svg>
+
+    <audio id="bg-music" loop>
+        <source src="https://cdn.pixabay.com/audio/2022/11/22/audio_d1718ab41b.mp3" type="audio/mpeg">
+    </audio>
+
+    <div id="gate-layer">
+        <div class="door door-left" id="door-l"><svg class="crest" viewBox="0 0 24 24"><path d="M12 2L9 9H2l5.5 5.5L5 22l7-5 7 5-2.5-7.5L22 9h-7z"/></svg></div>
+        <div id="gate-btn-container">
+            <h2 class="t-title" style="margin-bottom: 30px; font-size: 14px; font-family: 'Montserrat'; letter-spacing: 6px;">A Kingdom Celebration</h2>
+            <button class="open-btn" onclick="revealCelebration()">OPEN GATES</button>
+        </div>
+        <div class="door door-right" id="door-r"><svg class="crest" viewBox="0 0 24 24"><path d="M12 2L9 9H2l5.5 5.5L5 22l7-5 7 5-2.5-7.5L22 9h-7z"/></svg></div>
+    </div>
+
+    <div class="bg-view bg-active" id="bg-slide-1"></div>
+    <div class="bg-view" id="bg-slide-2"></div>
+    <div class="bg-view" id="bg-slide-3"></div>
+    <div class="vignette"></div>
+
+    <canvas id="snow-particles"></canvas>
+    <div class="frozen-border"></div>
+
+    <div class="main-scroller">
+        
+        <section class="scene" id="s1" data-bg="bg-slide-1">
+            <div class="glass-panel">
+                <svg class="icon-svg-main anim-push d1" viewBox="0 0 24 24"><path d="M12 2c1.1 0 2 .9 2 2s-.9 2-2 2-2-.9-2-2 .9-2 2-2zm9 7h-6v13h-2v-6h-2v6H9V9H3V7h18v2z"/></svg>
+                <p class="t-sub anim-push d2">Please Join Us To Celebrate<br>Two Special Occasions</p>
+                <div class="icy-divider anim-push d2"></div>
+                <p class="t-sub anim-push d3" style="color: var(--ice-cyan);">Our Little Princess’</p>
+                <div class="t-script anim-push d4">first</div>
+                <h2 class="t-title anim-push d5" style="color: #fff; font-size: 18px;">BIRTHDAY</h2>
+                <div style="margin-top: 30px;">
+                    <p class="t-sub anim-push d6" style="margin-bottom: 0;">Honoree</p>
+                    <h1 class="t-gold-name anim-push d6">ADHISHREE</h1>
+                    <h2 class="t-gold-sub anim-push d6">PRANJAL PRASHANT DEV</h2>
+                </div>
+            </div>
+        </section>
+
+        <section class="scene" id="s2" data-bg="bg-slide-2">
+            <div class="glass-panel">
+                <svg class="icon-svg-main anim-push d1" viewBox="0 0 24 24"><path d="M8 4a6 6 0 0 0-4.47 10h2.15a4 4 0 1 1 6.32 0h2.15A6 6 0 1 0 8 4zm8 4a6 6 0 1 0 0 12 6 6 0 0 0 0-12zm0 2a4 4 0 1 1 0 8 4 4 0 0 1 0-8z"/></svg>
+                <p class="t-sub anim-push d2">And Jointly Commemorate</p>
+                <h2 class="t-title anim-push d3" style="margin-top: 10px;">CELEBRATING THEIR<br>ANNIVERSARY</h2>
+                <div class="icy-divider anim-push d4"></div>
+                <div>
+                    <h1 class="t-gold-name anim-push d5" style="font-size: 28px;">VINAYAK DEV</h1>
+                    <div class="t-script anim-push d6" style="color: var(--gold-mid); font-size: 50px; margin: 10px 0;">&</div>
+                    <h1 class="t-gold-name anim-push d6" style="font-size: 28px;">SMITA DEV</h1>
+                </div>
+            </div>
+        </section>
+
+        <section class="scene" id="s3" data-bg="bg-slide-3">
+            <div class="glass-panel">
+                <p class="t-sub anim-push d1" style="color: var(--gold-mid);">DATE OF CELEBRATION</p>
+                <h2 class="t-title anim-push d2" style="font-size: 24px; margin-bottom: 15px;">26 May, 2026</h2>
+                <p class="t-sub anim-push d3" style="color: var(--gold-mid);">TIME</p>
+                <h2 class="t-title anim-push d4" style="font-size: 16px; margin-bottom: 15px; font-family:'Montserrat';">6:00 PM Onwards</h2>
+                <div class="icy-divider anim-push d5"></div>
+                <p class="t-sub anim-push d6" style="color: var(--gold-mid);">VENUE</p>
+                <h1 class="t-gold-sub anim-push d6" style="font-size: 22px; color: #fff; margin-bottom: 5px;">HOTEL LAKE VIEW</h1>
+                <p class="t-sub anim-push d6" style="color: var(--ice-light); letter-spacing: 2px; line-height: 1.6; text-transform:none;">
+                    Rahimatpur - Satara Rd, Godoli,<br>Satara, Maharashtra
+                </p>
+                <p class="t-sub anim-push d6" style="margin-top: 35px; font-style: italic; opacity: 0.9; font-size: 10px; text-transform:none;">
+                    Your love and blessings will make these celebrations even more special!
+                </p>
+            </div>
+        </section>
+
+    </div>
+
+    <script>
+        let currentIdx = 0;
+        const slides = document.querySelectorAll('.scene');
+        const bgs = document.querySelectorAll('.bg-view');
+        const holdTime = 6500; // 6.5s per scene
+
+        function revealCelebration() {
+            document.getElementById('door-l').classList.add('door-open-left');
+            document.getElementById('door-r').classList.add('door-open-right');
+            document.getElementById('gate-btn-container').classList.add('hidden');
+            
+            const music = document.getElementById('bg-music');
+            music.volume = 0.5; music.play();
+
+            setTimeout(() => {
+                document.getElementById('gate-layer').classList.add('hidden');
+                initSlideshow();
+            }, 2000);
+        }
+
+        function initSlideshow() {
+            renderSlide(0);
+            setInterval(() => {
+                currentIdx = (currentIdx + 1) % slides.length;
+                renderSlide(currentIdx);
+            }, holdTime);
+        }
+
+        function renderSlide(idx) {
+            slides.forEach(s => s.classList.remove('scene-active'));
+            slides[idx].classList.add('scene-active');
+            
+            const activeBgId = slides[idx].getAttribute('data-bg');
+            bgs.forEach(bg => {
+                if (bg.id === activeBgId) bg.classList.add('bg-active');
+                else bg.classList.remove('bg-active');
+            });
+        }
+
+        // --- MAGICAL BLIZZARD ENGINE ---
+        const canvas = document.getElementById('snow-particles');
+        const ctx = canvas.getContext('2d');
+        let width, height, flakes;
+
+        function initSnow() {
+            width = window.innerWidth; height = window.innerHeight;
+            canvas.width = width; canvas.height = height;
+            flakes = [];
+            const count = width < 768 ? 60 : 120;
+            for (let i = 0; i < count; i++) {
+                flakes.push({
+                    x: Math.random() * width, y: Math.random() * height,
+                    r: Math.random() * 2.5 + 0.5,
+                    vx: (Math.random() - 0.5) * 1.5, vy: Math.random() * 1.8 + 0.6,
+                    o: Math.random() * 0.7 + 0.3
+                });
+            }
+        }
+        window.addEventListener('resize', initSnow);
+        initSnow();
+
+        function drawSnow() {
+            ctx.clearRect(0, 0, width, height);
+            flakes.forEach((f) => {
+                ctx.beginPath();
+                ctx.fillStyle = `rgba(255, 255, 255, ${f.o})`;
+                ctx.shadowBlur = 8; ctx.shadowColor = '#7ce8ff';
+                ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2); ctx.fill();
+                f.y += f.vy; f.x += f.vx + Math.sin(f.y * 0.01) * 0.4;
+                if (f.y > height) { f.y = -10; f.x = Math.random() * width; }
+            });
+            requestAnimationFrame(drawSnow);
+        }
+        requestAnimationFrame(drawSnow);
+    </script>
+</body>
+</html>
